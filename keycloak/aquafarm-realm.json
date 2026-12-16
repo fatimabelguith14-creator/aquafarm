@@ -1,0 +1,71 @@
+{
+  "realm": "aquafarm",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "accessTokenLifespan": 1800,
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Gere fermes, bassins et lots"
+      },
+      {
+        "name": "TECHNICIEN",
+        "description": "Saisit les mesures et traite les alertes"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "aquafarm-auth",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "aquafarm-secret-demo",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:8888"
+    }
+  ],
+  "users": [
+    {
+      "username": "admin.ferme",
+      "enabled": true,
+      "email": "admin.ferme@aquafarm.test",
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "Ferme",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin.ferme123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "username": "technicien",
+      "enabled": true,
+      "email": "technicien@aquafarm.test",
+      "emailVerified": true,
+      "firstName": "Tech",
+      "lastName": "Ferme",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "technicien123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "TECHNICIEN"
+      ]
+    }
+  ]
+}

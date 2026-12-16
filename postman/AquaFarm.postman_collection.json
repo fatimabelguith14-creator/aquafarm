@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "AquaFarm",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Bassins sans jeton (401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8888/bassin-service/api/bassin/all",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "2. Connexion TECHNICIEN",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Garde le jeton pour les requetes suivantes",
+              "pm.collectionVariables.set('token', pm.response.json().access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "url": "http://localhost:8180/realms/aquafarm/protocol/openid-connect/token",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "aquafarm-auth",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "aquafarm-secret-demo",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "technicien",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "technicien123",
+              "type": "text"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Liste des bassins (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8888/bassin-service/api/bassin/all"
+      }
+    },
+    {
+      "name": "4. Ajouter un bassin (403 technicien, 201 admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8888/bassin-service/api/bassin",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Bassin B3\",\n  \"type\": \"Bassin a terre\",\n  \"capaciteMax\": 2500,\n  \"oxygeneMin\": 6.0,\n  \"temperatureMax\": 26.0,\n  \"fermeId\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. Saisir une mesure anormale (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8888/mesure-service/api/mesure",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"temperature\": 29.5,\n  \"oxygene\": 3.8,\n  \"ph\": 8.0,\n  \"bassinId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "6. Liste des alertes (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8888/alerte-service/api/alerte/all"
+      }
+    },
+    {
+      "name": "7. Connexion ADMIN",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Garde le jeton pour les requetes suivantes",
+              "pm.collectionVariables.set('token', pm.response.json().access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "url": "http://localhost:8180/realms/aquafarm/protocol/openid-connect/token",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "aquafarm-auth",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "aquafarm-secret-demo",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "admin.ferme",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "admin.ferme123",
+              "type": "text"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
